@@ -77,6 +77,21 @@ main{padding:16px 0 calc(104px + env(safe-area-inset-bottom))}
 .hero-price-hook strong{font-size:clamp(21px,5.5vw,29px);font-weight:950;line-height:1.05;letter-spacing:-.035em}
 .hero-price-hook span{font-size:14px;font-weight:850}
 
+
+    .promo-highlight {
+      display: block;
+      margin: 14px 0 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #d9ff75;
+      color: #173b2b;
+      font-size: clamp(1.35rem, 5vw, 2rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.035em;
+      box-shadow: 0 8px 22px rgba(0,0,0,.12);
+    }
+
 </style>
 </head>
 <body>
@@ -91,15 +106,15 @@ main{padding:16px 0 calc(104px + env(safe-area-inset-bottom))}
   <!-- STEP 1: WELCOME -->
   <section class="screen active" data-step="0">
     <div class="hero-card">
-      <span class="eyebrow">RUMAH MEWAH · HARGA KOSAN</span>
-      <h1>Rumah Mewah, Harga Kosan.</h1>
-      <div class="hero-price-hook"><strong>HANYA 1 JUTAAN</strong><span>per bulan*</span></div>
+      <span class="eyebrow">DARIPADA BAYAR KOS TERUS...</span>
+      <h1>Saatnya Punya Rumah Sendiri.</h1>
+      <div class="hero-price-hook"><strong>MASIH NGEKOS ATAU NGONTRAK?</strong><span>1 jutaan per bulan?</span></div>
       <div class="hero-highlights">
         <div class="hero-highlight"><strong>2,4 KM</strong><span>ke Stasiun KRL Parung Panjang</span></div>
         <div class="hero-highlight"><strong>±60 MENIT</strong><span>perjalanan KRL ke Palmerah</span></div>
       </div>
       <div class="hero-facility">One Gate System <span>•</span> Clubhouse & Kolam Renang <span>•</span> Playground & Ruang Hijau</div>
-      <p class="fine">*Ilustrasi KPR: plafon Rp320 juta, bunga 5%, tenor 25 tahun. Persetujuan dan cicilan akhir mengikuti bank.</p>
+      
     </div>
     <div class="nav-actions d-flex gap-2"><button class="btn btn-primary" data-next>Yuk, lihat kemungkinan punya rumah →</button></div>
     <p class="footer-note">Lihat informasinya dulu. Tidak ada kewajiban untuk membeli atau menghubungi kami.</p>
@@ -214,11 +229,11 @@ main{padding:16px 0 calc(104px + env(safe-area-inset-bottom))}
           <input id="rate" type="hidden" value="5">
           <input id="years" type="hidden" value="25">
         </div>
-        <div class="calc-result"><small>Perkiraan cicilan per bulan</small><div class="amount" id="monthly">Rp1.169.000</div><small>Metode anuitas · ilustrasi</small><hr><div class="calc-row"><span>Plafon pinjaman</span><strong id="outLoan">Rp200.000.000</strong></div><div class="calc-row"><span>Bunga</span><strong id="outRate">5%</strong></div><div class="calc-row"><span>Tenor</span><strong id="outYears">25 tahun</strong></div><div class="calc-row"><span>Total angsuran</span><strong id="total">Rp350.700.000</strong></div></div>
+        <div class="calc-result"><small>Perkiraan cicilan per bulan</small><div class="amount" id="monthly">Rp1.169.000</div><small>Metode anuitas · ilustrasi</small><hr><div class="calc-row"><span>Plafon pinjaman</span><strong id="outLoan">Rp200.000.000</strong></div><div class="calc-row"><span>Bunga</span><strong id="outRate">5%</strong></div><div class="calc-row"><span>Tenor</span><strong id="outYears">25 tahun</strong></div></div>
       </div>
       <p class="fine">Simulasi hanya perkiraan, bukan persetujuan bank. Cicilan akhir bergantung pada DP, bunga, tenor, biaya, dan hasil analisis bank.</p>
     </div>
-    <div class="promo-card"><div class="eyebrow" style="color:var(--lime)">Promo spesial</div><h3>FREE ALL COST*</h3><strong>Bantuan biaya transaksi hingga Rp31 juta.</strong><p class="fine" style="color:#dce8e1">*Sesuai tagihan dan kesepakatan tertulis. Tidak termasuk DP dan cicilan KPR.</p></div>
+    <div class="promo-card"><div class="eyebrow" style="color:var(--lime)">Promo spesial</div><h3>FREE ALL COST*</h3><strong class="promo-highlight">Bantuan biaya transaksi hingga Rp31 juta.</strong><p class="fine" style="color:#dce8e1">*Sesuai tagihan dan kesepakatan tertulis. Tidak termasuk DP dan cicilan KPR.</p></div>
     <div class="nav-actions d-flex gap-2"><button class="btn back-btn" data-back>← Kembali</button><button class="btn btn-dark" data-next>Langkah terakhir →</button></div>
   </section>
 
@@ -288,7 +303,6 @@ main{padding:16px 0 calc(104px + env(safe-area-inset-bottom))}
     el('outLoan').textContent = rupiah(principal);
     el('outRate').textContent = annualRate.toString().replace('.', ',') + '%';
     el('outYears').textContent = years + ' tahun';
-    el('total').textContent = rupiah(payment * months);
   }
   ['loan','rate','years'].forEach(id => el(id).addEventListener('input', calculate));
   calculate();
