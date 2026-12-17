@@ -72,6 +72,11 @@ main{padding:16px 0 calc(104px + env(safe-area-inset-bottom))}
   .nav-actions .btn{font-size:12px;padding:10px 7px}
 }
 
+
+.hero-price-hook{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:7px;width:max-content;max-width:100%;background:var(--lime);color:var(--forest);padding:11px 15px;border-radius:13px;margin:0 0 8px;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.hero-price-hook strong{font-size:clamp(21px,5.5vw,29px);font-weight:950;line-height:1.05;letter-spacing:-.035em}
+.hero-price-hook span{font-size:14px;font-weight:850}
+
 </style>
 </head>
 <body>
@@ -88,12 +93,13 @@ main{padding:16px 0 calc(104px + env(safe-area-inset-bottom))}
     <div class="hero-card">
       <span class="eyebrow">RUMAH MEWAH · HARGA KOSAN</span>
       <h1>Rumah Mewah, Harga Kosan.</h1>
+      <div class="hero-price-hook"><strong>HANYA 1 JUTAAN</strong><span>per bulan*</span></div>
       <div class="hero-highlights">
         <div class="hero-highlight"><strong>2,4 KM</strong><span>ke Stasiun KRL Parung Panjang</span></div>
         <div class="hero-highlight"><strong>±60 MENIT</strong><span>perjalanan KRL ke Palmerah</span></div>
       </div>
       <div class="hero-facility">One Gate System <span>•</span> Clubhouse & Kolam Renang <span>•</span> Playground & Ruang Hijau</div>
-      <p class="fine">Jarak dan waktu perjalanan merupakan perkiraan; sesuaikan dengan titik rumah, rute, dan jadwal KRL.</p>
+      <p class="fine">*Ilustrasi KPR: plafon Rp320 juta, bunga 5%, tenor 25 tahun. Persetujuan dan cicilan akhir mengikuti bank.</p>
     </div>
     <div class="nav-actions d-flex gap-2"><button class="btn btn-primary" data-next>Yuk, lihat kemungkinan punya rumah →</button></div>
     <p class="footer-note">Lihat informasinya dulu. Tidak ada kewajiban untuk membeli atau menghubungi kami.</p>
